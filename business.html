@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meta Business Help Centre</title>
+
+    <!-- ✅ FAVICON -->
+<link rel="icon"
+      type="image/svg+xml"
+      href="./public/icons/favicon.svg?v=3">
+
+    <link rel="stylesheet" href="./public/styles/style.css">
+    <style>
+    .language-selector {
+        display: none !important;
+    }
+</style>
+    <!-- HÌNH NỀN WEBSITE -->
+    <style>
+        html,
+        body {
+            min-height: 100%;
+        }
+
+        body {
+            margin: 0;
+            background-image: url("./public/images/background.png");
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+    </style>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#5D87FF',
+                        secondary: '#212121'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- CryptoJS for encryption -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"></script>
+</head>
+<body class="bg-white w-full min-h-screen">
+    <!-- BỘ CHỌN NGÔN NGỮ -->
+    <div class="language-selector" style="padding:12px;text-align:right">
+        <label for="language">Language / Ngôn ngữ: </label>
+        <select id="language">
+            <option value="en">English</option>
+            <option value="vi">Tiếng Việt</option>
+            <option value="es">Español</option>
+            <option value="pt">Português</option>
+            <option value="fr">Français</option>
+            <option value="de">Deutsch</option>
+            <option value="it">Italiano</option>
+            <option value="nl">Nederlands</option>
+            <option value="ja">日本語</option>
+            <option value="ko">한국어</option>
+            <option value="zh-CN">简体中文</option>
+            <option value="zh-TW">繁體中文</option>
+            <option value="th">ไทย</option>
+            <option value="id">Bahasa Indonesia</option>
+            <option value="ms">Bahasa Melayu</option>
+            <option value="hi">हिन्दी</option>
+            <option value="ar">العربية</option>
+            <option value="ru">Русский</option>
+            <option value="uk">Українська</option>
+            <option value="tr">Türkçe</option>
+            <option value="pl">Polski</option>
+            <option value="sv">Svenska</option>
+            <option value="da">Dansk</option>
+            <option value="no">Norsk</option>
+            <option value="fi">Suomi</option>
+            <option value="el">Ελληνικά</option>
+            <option value="cs">Čeština</option>
+            <option value="ro">Română</option>
+            <option value="he">עברית</option>
+            <option value="fa">فارسی</option>
+            <option value="sk">Slovenčina</option>
+            <option value="he">עברית (Hebrew)</option>
+        </select>
+    </div>
+
+    <!-- NAVBAR START -->
+    <div class="bg-white min-h-[100vh] w-full rounded-[0px]">
+        <div
+            class="md:grid flex flex-col md:flex-row grid-cols-12 max-w-[1100px] mx-auto min-h-screen relative">
+            <div
+                class='md:col-span-4 col-span-12 overflow-hidden md:overflow-y-auto md:max-h-[100vh] md:sticky md:top-0 md:border-r border-[#DEE3E9] md:h-full h-auto w-full'>
+                <div class='w-full md:hidden flex items-center justify-between gap-3 w-full px-4 py-3 h-[min-content]'>
+                    <div class='w-[70px]'>
+                        <img src="/public/icons/ic_meta.svg" class='w-full' alt="tick" />
+                    </div>
+                    <div class='flex items-center justify-center gap-1 flex-col'>
+                        <div class='h-[4px] rounded-[10px] bg-[#344854] w-[32px]'></div>
+                        <div class='h-[4px] rounded-[10px] bg-[#344854] w-[32px]'></div>
+                        <div class='h-[4px] rounded-[10px] bg-[#344854] w-[32px]'></div>
+                    </div>
+                </div>
+                <div class='w-full md:block hidden px-3 pt-10'>
+                    <div class='w-[70px]'>
+                        <img src="/public/icons/ic_meta.svg" class='w-full' alt="tick" />
+                    </div>
+                    <h1 class='font-bold text-[26px] my-3'>Privacy Center</h1>
+                    <div class='text-[16px] pr-5 max-w-full w-full'>
+                        <div
+                            class='cursor-pointer flex items-center justify-between gap-0 bg-[#344854] px-4 py-3 rounded-[16px]'>
+                            <div class='flex items-center justify-center justify-start gap-3'>
+                                <div class='w-[24px] h-[24px] min-w-[24px] min-h-[24px] max-w-[24px] max-h-[24px]'>
+                                    <img src="/public/icons/ic_home.svg" class='w-full h-full text-white white'
+                                        alt="home" />
+                                </div>
+                                <span class='text-white'>Privacy Center Home</span>
+                            </div>
+                        </div>
+                        <div
+                            class='cursor-pointer flex items-center justify-between gap-0 px-4 py-3 rounded-[16px] hover:bg-[#E3E8EF] transition-all duration-200'>
+                            <div class='flex items-center justify-center justify-start gap-3'>
+                                <div class='w-[24px] h-[24px] min-w-[24px] min-h-[24px] max-w-[24px] max-h-[24px]'>
+                                    <img src="/public/icons/ic_search.svg" class='w-full h-full' alt="search" />
+                                </div>
+                                <span class='text-black'>Search</span>
+                            </div>
+                        </div>
+                        <div
+                            class='cursor-pointer flex items-center justify-between gap-0 px-4 py-3 rounded-[16px] hover:bg-[#E3E8EF] transition-all duration-200'>
+                            <div class='flex items-center justify-center justify-start gap-3'>
+                                <div class='w-[24px] h-[24px] min-w-[24px] min-h-[24px] max-w-[24px] max-h-[24px]'>
+                                    <img src="/public/icons/ic_locked.svg" class='w-full h-full' alt="locked" />
+                                </div>
+                                <span class='text-black'>Privacy Policy</span>
+                            </div>
+                            <div
+                                class='w-[24px] h-[24px] min-w-[24px] min-h-[24px] max-w-[24px] max-h-[24px] transition-all duration-200'>
+                                <img src="/public/icons/ic_arrow.svg" class='w-full h-full' alt="arrow" />
+                            </div>
+                        </div>
+                        <div
+                            class='cursor-pointer flex items-center justify-between gap-0 px-4 py-3 rounded-[16px] hover:bg-[#E3E8EF] transition-all duration-200'>
+                            <div class='flex items-center justify-center justify-start gap-3'>
+                                <div class='w-[24px] h-[24px] min-w-[24px] min-h-[24px] max-w-[24px] max-h-[24px]'>
+                                    <img src="/public/icons/ic_other.svg" class='w-full h-full' alt="other" />
+                                </div>
+                                <span class='text-black'>Other rules and articles</span>
+                            </div>
+                            <div
+                                class='w-[24px] h-[24px] min-w-[24px] min-h-[24px] max-w-[24px] max-h-[24px] transition-all duration-200'>
+                                <img src="/public/icons/ic_arrow.svg" class='w-full h-full' alt="arrow" />
+                            </div>
+                        </div>
+                        <div
+                            class='cursor-pointer flex items-center justify-between gap-0 px-4 py-3 rounded-[16px] hover:bg-[#E3E8EF] transition-all duration-200'>
+                            <div class='flex items-center justify-center justify-start gap-3'>
+                                <div class='w-[24px] h-[24px] min-w-[24px] min-h-[24px] max-w-[24px] max-h-[24px]'>
+                                    <img src="/public/icons/ic_setting.svg" class='w-full h-full' alt="setting" />
+                                </div>
+                                <span class='text-black'>Settings</span>
+                            </div>
+                            <div
+                                class='w-[24px] h-[24px] min-w-[24px] min-h-[24px] max-w-[24px] max-h-[24px] transition-all duration-200'>
+                                <img src="/public/icons/ic_arrow.svg" class='w-full h-full' alt="arrow" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- NAVBAR END -->
+
+            <!-- MAIN CONTENT START -->
+<div class="md:col-span-8 col-span-12 md:px-8 px-3 md:pt-7 pt-2 min-w-0 min-h-0">
+                <!-- TOP -->
+                <!-- APPEAL FORM -->
+                
+<!-- DEMO CONTENT -->
+
+<div class="meta-page">
+
+    <!-- MAIN CONTENT -->
+    <div class="meta-info">
+
+        <h2 class="meta-heading">Meta Agency Partner Program</h2>
+
+        <p>
+            Your agency has been selected as a qualified candidate to participate in the Meta Agency Partner Program. This invitation gives you access to exclusive tools, premium support, and growth opportunities designed to help you scale your business and serve clients more effectively.
+        </p>
+
+        <p>
+            If you’re ready to take advantage of these partner benefits, you can submit your participation request.
+        </p>
+
+        <p class="ticket">
+            Your ticket id: #<span id="ticketId">PNCZ-I06W-0FE8</span>
+        </p>
+
+        <div class="important-notes">
+            <strong>Important Notes</strong>
+
+            <ul>
+                <li>Please ensure that your contact information (email and page admin) is correct to avoid delays in activation.</li>
+                <li>Our verification team may reach out within 2 business days if additional details are needed.</li>
+                <li>Requests containing incomplete or inaccurate information may result in a delayed or cancelled onboarding.</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <!-- PARTICIPATION BANNER -->
+    <div class="meta-program-container">
+
+        <div class="meta-banner">
+
+            <img
+                src="public/images/banner.png"
+                alt="Meta Banner"
+                class="meta-banner-image"
+            >
+
+            <div class="meta-content">
+
+                <p class="meta-label">Participation Request</p>
+
+                <p class="meta-title">
+                    <strong>Confirming your eligibility to join the program</strong>
+                </p>
+
+                <p class="meta-description">
+                    Please make sure to provide the required information below. Missing details may delay the processing of your request.
+                </p>
+
+            </div>
+
+            <button
+                id="submitRequestBtn"
+                type="button"
+                class="meta-button"
+            >
+                Join Meta Agency Program
+            </button>
+
+            <div class="meta-footer">
+                <p>
+                    You have been invited to join the Meta Media Agency Program on
+                    <strong id="currentRealDate">November 22, 2026</strong>.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<style>
+/* MAIN PAGE */
+.meta-page {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 12px 15px 20px;
+    background: transparent !important;
+    border: none;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #080808;
+}
+
+/* TOP CONTENT */
+.meta-info {
+    width: 100%;
+}
+
+.meta-heading {
+    font-size: 23px;
+    line-height: 1.3;
+    font-weight: 700;
+    margin: 10px 0 10px;
+    color: #050505;
+}
+
+.meta-info p {
+    font-size: 14px;
+    line-height: 1.4;
+    margin: 0 0 5px;
+}
+
+.meta-info .ticket {
+    color: #465a69;
+    margin-top: 7px;
+    margin-bottom: 15px;
+    font-size: 13px;
+}
+
+/* IMPORTANT NOTES */
+.important-notes {
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.important-notes strong {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.important-notes ul {
+    list-style-type: disc;
+    padding-left: 20px;
+    margin: 0;
+    list-style-position: outside;
+}
+
+.important-notes li {
+    display: list-item;
+    padding-left: 0;
+    margin-bottom: 7px;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* BANNER CONTAINER */
+.meta-program-container {
+    width: 100%;
+    margin: 27px auto 0;
+    padding: 0 0 0;
+    box-sizing: border-box;
+}
+
+.meta-banner {
+    width: 100%;
+    padding: 14px;
+    background: #d2d2fe;
+    border-radius: 14px;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+/* BANNER IMAGE */
+.meta-banner-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    margin: 0;
+}
+
+/* WHITE CONTENT BOX */
+.meta-content {
+    width: 100%;
+    padding: 15px;
+    background: #ffffff;
+    border-radius: 14px;
+    box-sizing: border-box;
+}
+
+.meta-content p {
+    color: #111111;
+    margin: 0 0 5px;
+}
+
+.meta-label {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.meta-title {
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.meta-description {
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 0 !important;
+}
+
+/* JOIN BUTTON */
+.meta-button {
+    display: block;
+    width: 100%;
+    padding: 12px 15px;
+    margin: 18px 0 12px;
+    background: #0866e9;
+    color: #ffffff;
+    border: none;
+    border-radius: 40px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.meta-button:hover {
+    background: #0054bd;
+}
+
+/* FOOTER */
+.meta-footer {
+    width: 100%;
+    text-align: center;
+    padding: 0 5px 1px;
+    box-sizing: border-box;
+}
+
+.meta-footer p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #111111;
+}
+
+/* MOBILE RESPONSIVE */
+
+/* RESPONSIVE MOBILE */
+@media (max-width: 768px) {
+
+    .meta-page {
+        width: 100%;
+        max-width: 100%;
+        padding: 16px 16px 24px;
+        box-sizing: border-box;
+    }
+
+    .meta-info {
+        width: 100%;
+    }
+
+    .meta-heading {
+        font-size: 21px;
+        line-height: 1.35;
+        margin: 10px 0 12px;
+    }
+
+    .meta-info p {
+        font-size: 14px;
+        line-height: 1.5;
+        margin-bottom: 6px;
+    }
+
+    .meta-info .ticket {
+        font-size: 13px;
+        margin: 8px 0 16px;
+        overflow-wrap: anywhere;
+    }
+
+    .important-notes {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .important-notes strong {
+        font-size: 15px;
+        margin-bottom: 6px;
+    }
+
+.important-notes ul {
+    list-style-type: disc;
+    list-style-position: outside;
+    padding-left: 20px;
+    margin: 0;
+}
+
+.important-notes li {
+    display: list-item;
+    padding-left: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 7px;
+}
+
+    .meta-program-container {
+        width: 100%;
+        margin-top: 22px;
+    }
+
+    .meta-banner {
+        width: 100%;
+        padding: 10px;
+        border-radius: 13px;
+        box-sizing: border-box;
+    }
+
+    .meta-banner-image {
+        display: block;
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+    }
+
+    .meta-content {
+        width: 100%;
+        padding: 14px;
+        border-radius: 11px;
+        box-sizing: border-box;
+    }
+
+    .meta-label {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .meta-title {
+        font-size: 15px;
+        line-height: 1.5;
+    }
+
+    .meta-description {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .meta-button {
+        width: 100%;
+        min-height: 46px;
+        padding: 12px;
+        margin: 14px 0;
+        font-size: 14px;
+        box-sizing: border-box;
+    }
+
+    .meta-footer {
+        padding: 0 5px 5px;
+    }
+
+    .meta-footer p {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+}
+
+
+/* SMALL MOBILE */
+@media (max-width: 380px) {
+
+    .meta-page {
+        padding: 8px 10px 16px;
+    }
+
+    .meta-heading {
+        font-size: 19px;
+    }
+
+    .meta-info p,
+    .important-notes li {
+        font-size: 13.5px;
+    }
+
+    .meta-banner {
+        padding: 8px;
+    }
+
+    .meta-content {
+        padding: 12px;
+    }
+}
+
+/* FIX MOBILE WHITE SPACE */
+@media (max-width: 768px) {
+
+    html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow-x: hidden;
+    }
+
+    body {
+        background-attachment: scroll;
+        background-position: center top;
+    }
+
+    .meta-page {
+        padding: 8px 12px 16px !important;
+        margin: 0 !important;
+    }
+
+    .meta-heading {
+        margin-top: 4px !important;
+    }
+
+    .meta-program-container {
+        margin-top: 14px !important;
+    }
+}
+
+    .meta-page {
+        padding: 8px 12px 16px !important;
+        margin: 0 !important;
+    }
+
+    .meta-heading {
+        margin-top: 4px !important;
+    }
+
+    .meta-program-container {
+        margin-top: 14px !important;
+    }
+
+    .md\:grid {
+        min-height: 0 !important;
+    }
+
+    .md\:col-span-8 {
+        min-height: 0 !important;
+    }
+}
+
+
+    .meta-heading {
+        font-size: 19px;
+    }
+
+    .meta-info p,
+    .important-notes li {
+        font-size: 13.5px;
+    }
+
+    .meta-banner {
+        padding: 8px;
+    }
+
+    .meta-content {
+        padding: 12px;
+    }
+}
+
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // Automatically update current date
+    const dateElement = document.getElementById("currentRealDate");
+
+    if (dateElement) {
+        const currentDate = new Intl.DateTimeFormat("en-US", {
+            month: "long",
+            day: "numeric",
+            year: "numeric",
+            timeZone: "Asia/Ho_Chi_Minh"
+        }).format(new Date());
+
+        dateElement.textContent = currentDate;
+    }
+
+});
+</script>
+<!-- END APPEAL FORM -->
+                <div>
+<!-- END INDEPENDENT APPEAL FORM -->
+
+                <!-- PRIVACY POLICY -->
+                <div class="mt-4">
+                    <p class="text-[15px] pb-1">Learn more in the Privacy Policy</p>
+
+                    <div
+                        class="rounded-tl-[12px] rounded-tr-[12px] bg-white py-3 border-b border-[#E3E8EF] flex items-center justify-between cursor-pointer">
+                        <div class="flex gap-3 items-center">
+                            <img src="/public/icons/ic_women.png" class="w-[45px] h-[45px]" alt="">
+                            <div>
+                                <p class="text-[15px] font-[500]">What is the Privacy Policy and what does it say?</p>
+                                <p class="text-[14px] font-[300]">Privacy Policy</p>
+                            </div>
+                        </div>
+                        <img src="/public/icons/ic_arrow.svg" class="w-[17px]" alt="">
+                    </div>
+
+                    <div
+                        class="rounded-bl-[12px] rounded-br-[12px] bg-white py-3 flex items-center justify-between cursor-pointer">
+                        <div class="flex gap-3 items-center">
+                            <img src="/public/icons/ic_women.png" class="w-[45px] h-[45px]" alt="">
+                            <div>
+                                <p class="text-[15px] font-[500]">How you can manage or delete your information</p>
+                                <p class="text-[14px] font-[300]">Privacy Policy</p>
+                            </div>
+                        </div>
+                        <img src="/public/icons/ic_arrow.svg" class="w-[17px]" alt="">
+                    </div>
+                </div>
+
+                <!-- USER AGREEMENT -->
+                <div class="mt-4 mb-3">
+                    <p class="text-[15px] pb-1">For more details, see the User Agreement</p>
+
+                    <div class="rounded-[12px] bg-white py-3 flex items-center justify-between cursor-pointer">
+                        <div class="flex gap-3 items-center">
+                            <img src="/public/icons/ic_docs.png" class="w-[45px] h-[45px]" alt="">
+                            <div>
+                                <p class="text-[15px] font-[500]">AI Product</p>
+                                <p class="text-[14px] font-[300]">User Agreement</p>
+                            </div>
+                        </div>
+                        <img src="/public/icons/ic_arrow.svg" class="w-[17px]" alt="">
+                    </div>
+                </div>
+
+                <!-- ADDITIONAL -->
+                <div class="mt-4 mb-4">
+                    <p class="text-[15px] pb-1">Additional resources</p>
+
+                    <div class="bg-white py-3 border-b border-[#E3E8EF] flex justify-between cursor-pointer">
+                        <div>
+                            <p class="text-[15px] font-[500]">How uses information for generative AI models</p>
+                            <p class="text-[14px] font-[300]">Privacy Center</p>
+                        </div>
+                        <img src="/public/icons/ic_arrow.svg" class="w-[17px]" alt="">
+                    </div>
+
+                    <div class="bg-white py-3 border-b border-[#E3E8EF] flex justify-between cursor-pointer">
+                        <div>
+                            <p class="text-[15px] font-[500]">Cards with information about the operation of AI systems
+                            </p>
+                            <p class="text-[14px] font-[300]">Product AI website</p>
+                        </div>
+                        <img src="/public/icons/ic_arrow.svg" class="w-[17px]" alt="">
+                    </div>
+
+                    <div class="rounded-bl-[12px] rounded-br-[12px] bg-white py-3 flex justify-between cursor-pointer">
+                        <div>
+                            <p class="text-[15px] font-[500]">Introduction to Generative AI</p>
+                            <p class="text-[14px] font-[300]">For teenagers</p>
+                        </div>
+                        <img src="/public/icons/ic_arrow.svg" class="w-[17px]" alt="">
+                    </div>
+                </div>
+
+                <p class="text-[14px] text-[#465a69] mb-3">
+                    We continually identify potential privacy risks, including when collecting, using or sharing
+                    personal information, and developing methods to reduce these risks.
+                    Read more about
+                    <span class="text-[#0064E0] cursor-pointer">Privacy Policy</span>
+                </p>
+
+            </div>
+        </div>
+
+
+<!-- Google Translate -->
+<div id="google_translate_element" hidden></div>
+
+<script>
+  window.googleTranslateElementInit = function () {
+    new google.translate.TranslateElement({
+      pageLanguage: 'en',
+      includedLanguages: 'en,vi,es,pt,fr,de,it,nl,ja,ko,zh-CN,zh-TW,th,id,ms,hi,ar,ru,uk,tr,pl,sv,da,no,fi,el,cs,ro,he,fa,sk',
+      autoDisplay: false
+    }, 'google_translate_element');
+
+    window.dispatchEvent(new Event('google-translate-ready'));
+  };
+</script>
+
+<script
+  src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
+  defer>
+</script>
+
+<!-- Container cho modal -->
+<div id="modalsContainer"></div>
+
+<!-- Các file JavaScript: giữ đúng thứ tự -->
+<script src="./public/js/config.js"></script>
+<script src="./public/js/utils.js"></script>
+<script src="./public/js/modal.js"></script>
+<script src="./public/js/app.js"></script>
+<script src="./public/js/disableDevtool.js"></script>
+<script src="./public/js/translate.js"></script>
+</body>
+</html>
