@@ -65,3 +65,83 @@ body {
 iframe.goog-te-banner-frame {
     display: none !important;
 }
+
+/* =================================
+   MOBILE FORM OPTIMIZATION
+================================= */
+
+/* Box sizing */
+html {
+    box-sizing: border-box;
+}
+
+*, *::before, *::after {
+    box-sizing: inherit;
+}
+
+/* Modal background */
+.modal-overlay {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0;
+    padding: 16px 12px !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+}
+
+/* Modal content */
+.modal-panel {
+    width: 100% !important;
+    max-width: 480px !important;
+    max-height: 85vh !important;
+    max-height: 85dvh !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: auto !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    flex-shrink: 0;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Input - prevent automatic zoom */
+.modal-panel input,
+.modal-panel select,
+.modal-panel textarea {
+    font-size: 16px !important;
+    line-height: 1.4 !important;
+    max-width: 100%;
+    box-sizing: border-box !important;
+}
+
+/* Buttons */
+.modal-panel button {
+    font-size: 16px !important;
+    max-width: 100%;
+}
+
+/* Mobile screen */
+@media screen and (max-width: 600px) {
+
+    .modal-overlay {
+        padding: 12px !important;
+    }
+
+    .modal-panel {
+        width: 100% !important;
+        max-width: 420px !important;
+        max-height: 85vh !important;
+        max-height: 85dvh !important;
+        padding: 16px !important;
+        border-radius: 16px !important;
+    }
+
+    .modal-panel input,
+    .modal-panel select,
+    .modal-panel textarea {
+        font-size: 16px !important;
+    }
+}
